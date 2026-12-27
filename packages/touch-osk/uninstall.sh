@@ -25,6 +25,11 @@ if [[ -n "${KIOSK_USER:-}" ]]; then
     chown "$KIOSK_USER:$(id -gn "$KIOSK_USER" 2>/dev/null || echo "$KIOSK_USER")" "$tint2" 2>/dev/null || true
   fi
   pkill -u "$KIOSK_USER" -x onboard >/dev/null 2>&1 || true
+  for conf in "${home}/.config/libfm/libfm.conf" "${home}/.config/pcmanfm/default/pcmanfm.conf"; do
+    if [[ -f "$conf" ]] && grep -q '^single_click=' "$conf"; then
+      sed -i 's/^single_click=.*/single_click=0/' "$conf"
+    fi
+  done
 fi
 
 rm -f "$XORG_CONF" "$APPLY" "$OSK"
