@@ -1,0 +1,18 @@
+#!/bin/bash
+# Quirk helper: pick / resolve the kiosk Chromium profile.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+helper=""
+for candidate in \
+  /usr/local/lib/autodarts-chromium-profiles/helper.py \
+  "${here}/helper.py"; do
+  if [[ -f "$candidate" ]]; then
+    helper="$candidate"
+    break
+  fi
+done
+if [[ -z "$helper" ]]; then
+  echo "chromium-profiles helper missing" >&2
+  exit 1
+fi
+exec python3 "$helper" "$@"

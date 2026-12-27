@@ -31,6 +31,21 @@
       ]
     },
     {
+      "id": "chromium-profiles",
+      "source": "package",
+      "version": "1.0.0",
+      "name_en": "Chromium profiles (shared kiosk)",
+      "name_de": "Chromium-Profile (geteilter Kiosk)",
+      "summary_en": "Pick a Chromium profile at start so several Autodarts Play logins can share one kiosk. Guest is cleared after reboot.",
+      "summary_de": "Chromium-Profil beim Start wählen, damit mehrere Autodarts-Play-Logins einen Kiosk teilen. Gast wird nach einem Neustart geleert.",
+      "reboot_required": false,
+      "eta_minutes": 1,
+      "arches": [
+        "amd64",
+        "arm64"
+      ]
+    },
+    {
       "id": "chromium-swiftshader",
       "source": "package",
       "version": "1.0.0",
@@ -92,7 +107,7 @@
     {
       "id": "touch-osk",
       "source": "package",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name_en": "Touch + on-screen keyboard",
       "name_de": "Touch + Bildschirmtastatur",
       "summary_en": "Libinput touchscreens, single-tap desktop icons, Onboard OSK with a tint2 menu-bar button. Disables unclutter while enabled.",
